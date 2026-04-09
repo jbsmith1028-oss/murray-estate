@@ -494,6 +494,7 @@
 </div>
 
 <!-- ====== TAB NAV ====== -->
+<div id="tab-top" style="height:0;overflow:hidden;"></div>
 <nav class="tab-nav">
   <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
   <button class="tab-btn" onclick="showTab('flow', this)">Estate Flow</button>
@@ -1812,9 +1813,7 @@ function showTab(id, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  var nav = document.querySelector('.tab-nav');
-  var navTop = nav.getBoundingClientRect().top + window.pageYOffset;
-  window.scrollTo(0, navTop);
+  document.getElementById('tab-top').scrollIntoView(true);
 }
 </script>
 </body>
